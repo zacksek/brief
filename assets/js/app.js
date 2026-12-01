@@ -432,7 +432,7 @@ function bindCard(root, P) {
 function renderProfile() {
   const P = C.profile, v = $('#view-profile');
   const soc = [['ig', `https://www.instagram.com/${P.instagram}/`, 'Instagram'], ['wa', `https://wa.me/${P.whatsapp}`, 'WhatsApp'], ['mail', `mailto:${P.email}`, 'Email'], ['be', P.behance, 'Behance'], ['li', P.linkedin, 'LinkedIn']].filter(x => x[1]);
-  const links = [[t('lkBrief'), '#brief', 'brief'], [t('lkPortfolio'), '#portfolio', ''], [t('lkWhats'), `https://wa.me/${P.whatsapp}`, ''], [t('lkMail'), `mailto:${P.email}`, ''], ...P.work.map(w => [L(w.label), w.href, ''])];
+  const links = [[t('lkBrief'), '#brief', 'brief'], [t('lkPortfolio'), '#portfolio', ''], [t('lkWhats'), `https://wa.me/${P.whatsapp}`, '', 'wa'], [t('lkInsta'), `https://www.instagram.com/${P.instagram}/`, '', 'ig'], ...(P.linkedin ? [['LinkedIn', P.linkedin, '', 'li']] : []), [t('lkMail'), `mailto:${P.email}`, '', 'mail'], ...P.work.map(w => [L(w.label), w.href, ''])];
   v.innerHTML = `<section class="prof"><article class="lt">
     <div class="lt-photo"><img src="assets/img/portrait.webp" alt="${esc(P.first + ' ' + P.last)}"><div class="lt-fade"></div>
       <div class="lt-id"><h1 class="lt-name">${esc(P.first)} <span>${esc(P.last)}</span></h1><p class="lt-role">${esc(L(P.role))}</p></div></div>
@@ -440,7 +440,7 @@ function renderProfile() {
       <div class="lt-soc">${soc.map(([k, h, n]) => `<a href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''} aria-label="${n}">${ICON[k]}</a>`).join('')}</div>
       <div class="lt-tabs" role="tablist"><i class="lt-thumb"></i><button role="tab" aria-selected="true" data-tab="links">${t('tabLinks')}</button><button role="tab" aria-selected="false" data-tab="card">${t('tabCard')}</button></div>
       <p class="lt-loc">${esc(L(P.reach))}</p>
-      <div class="lt-pane on" data-pane="links">${links.map(([l, h, k]) => `<a class="lt-link ${k ? 'hi' : ''}" href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${esc(l)}</a>`).join('')}</div>
+      <div class="lt-pane on" data-pane="links">${links.map(([l, h, k, ic]) => `<a class="lt-link ${k ? 'hi' : ''}" href="${h}" ${h.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${ic ? `<span class="lt-ic">${ICON[ic]}</span>` : ''}${esc(l)}</a>`).join('')}</div>
       <div class="lt-pane" data-pane="card">${cardHTML(P)}</div>
     </div></article></section>`;
   const tabs = $$('.lt-tabs button', v), thumb = $('.lt-thumb', v);

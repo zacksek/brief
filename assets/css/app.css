@@ -615,3 +615,5 @@ html[data-theme=light] .side .eyebrow b{color:#15121C}
 .f-profile .glyph svg{width:100%;height:100%;display:block}
 .f-profile{display:flex;align-items:center;justify-content:center}
 .lt-soc a[aria-label=WhatsApp] svg{transform:scale(.86)}
+.lt-link{grid-auto-flow:column;gap:10px;justify-content:center;align-items:center}
+.lt-ic{display:inline-grid;width:18px;height:18px}.lt-ic svg{width:100%;height:100%}
