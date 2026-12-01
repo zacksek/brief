@@ -483,15 +483,22 @@ function openDeck() {
     d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up); d.addEventListener('pointerleave', up);
     d.addEventListener('wheel', e => { if (d.classList.contains('grid')) return; const now = Date.now(); if (now < wheelLock) return; if (Math.abs(e.deltaY) + Math.abs(e.deltaX) > 20) { wheelLock = now + 900; deckGo(di + ((e.deltaY || e.deltaX) > 0 ? 1 : -1)); } }, {passive: true});
   }
-  d.classList.remove('grid'); d.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('show'))); deckGo(di, true);
+  d.classList.remove('grid'); d.classList.add('on'); setTimeout(() => document.body.classList.add('deck-open'), 650); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('show'))); deckGo(di, true);
 }
-function closeDeck(quiet) { const d = $('#deck'); if (!d.classList.contains('on')) return; d.classList.remove('show', 'grid'); setTimeout(() => d.classList.remove('on'), quiet ? 0 : 600); }
+function closeDeck(quiet) { const d = $('#deck'); document.body.classList.remove('deck-open'); if (!d.classList.contains('on')) return; d.classList.remove('show', 'grid'); setTimeout(() => d.classList.remove('on'), quiet ? 0 : 600); }
 function deckGo(i, first) {
   const n = C.portfolio.pages; const prev = di; di = Math.max(0, Math.min(n - 1, i));
+  const w = Math.round(($('#deck .slide') || {}).getBoundingClientRect?.().width || innerWidth);
   $$('#deck .slide').forEach((s, k) => {
     s.classList.toggle('cur', k === di); s.classList.toggle('before', k < di); s.classList.toggle('after', k > di);
     s.classList.toggle('near', Math.abs(k - di) === 1 || k === prev);
-    if (Math.abs(k - di) <= 2) { const im = $('img', s); if (!im.getAttribute('src')) { im.onload = () => s.classList.add('ld'); im.sizes = s.getBoundingClientRect().width ? `${Math.round(s.getBoundingClientRect().width)}px` : '100vw'; im.srcset = im.dataset.srcset; im.src = im.dataset.src; } }
+    const im = $('img', s), d = Math.abs(k - di);
+    if (d <= 1 && !im.getAttribute('src')) {
+      // current page may use the 4K file; neighbours always take the light 1920 one
+      im.onload = () => s.classList.add('ld'); im.sizes = `${w}px`;
+      if (d === 0) im.srcset = im.dataset.srcset; im.src = im.dataset.src;
+    } else if (d === 0 && !im.getAttribute('srcset')) { im.sizes = `${w}px`; im.srcset = im.dataset.srcset; }
+    else if (d > 3 && im.getAttribute('src')) { im.removeAttribute('srcset'); im.removeAttribute('src'); s.classList.remove('ld'); }
   });
   $('#dCt').textContent = `${String(di + 1).padStart(2, '0')} / ${n}`;
   $('#dProg').style.transform = `scaleX(${(di + 1) / n})`;

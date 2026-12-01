@@ -706,3 +706,25 @@ body[data-route=hub] .menubtn{display:none}
 @keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
 .topbar{view-transition-name:topbar}
 ::view-transition-group(topbar){animation:none}
+/* ---------- performance pass ---------- */
+/* ambient: gradients are already soft, the big live blur was the main cost */
+.ambient .blob{filter:none!important;will-change:auto;transform:translateZ(0)}
+.ambient .b1,.ambient .b2,.ambient .b3{animation-duration:40s}
+/* nothing behind the open portfolio keeps painting */
+body.deck-open .ambient,body.deck-open .view,body.deck-open .topbar{visibility:hidden}
+body.deck-open .ambient *,body.deck-open .view *{animation-play-state:paused!important}
+/* deck: transform + opacity only (GPU friendly) */
+.deck .slide.before,.deck .slide.after,[dir=rtl] .deck .slide.before,[dir=rtl] .deck .slide.after{filter:none}
+.deck .slide{transition:transform 1s var(--io),opacity .8s var(--io),visibility 0s linear 1s;will-change:auto;contain:layout paint}
+.deck .slide.cur,.deck .slide.near{will-change:transform,opacity}
+.deck .slide.cur{transition-delay:.06s,.06s,0s}
+.deck .slide.cur.ld img{animation:none}
+.deck .slide img{transform:none;transition:opacity .7s var(--out)}
+.deck .glow{filter:none;animation:none;background:radial-gradient(closest-side,rgba(122,60,200,.22),transparent 80%)}
+.deck .slide::after{width:300%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.13) 50%,transparent 60%);background-size:100% 100%;transform:translateX(-10%)}
+.deck .slide.cur.ld::after{animation:sweep2 1.3s var(--io) .5s both}
+@keyframes sweep2{0%{opacity:0;transform:translateX(0)}25%{opacity:1}100%{opacity:0;transform:translateX(-66%)}}
+.deck .ov .th{will-change:auto}
+::view-transition-old(root){animation:vtOut .4s cubic-bezier(.65,0,.35,1) both}
+@keyframes vtOut{to{opacity:0;transform:scale(.99)}}
+@media (max-width:700px){.pill,.deck .bar .in-hud,.hud .in-hud{backdrop-filter:none;-webkit-backdrop-filter:none}.deck .bar .in-hud{background:rgba(14,10,22,.96)}}
