@@ -25,6 +25,7 @@ const ICON = {
   be: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 11.4c.9-.4 1.4-1.1 1.4-2.1 0-2-1.5-2.8-3.4-2.8H2v11h4.5c2 0 3.8-1 3.8-3.2 0-1.4-.7-2.5-2.1-2.9zM4.3 8.4h1.8c.8 0 1.4.3 1.4 1.1 0 .8-.5 1.1-1.3 1.1H4.3V8.4zm2 7.2h-2v-2.8h2.1c.9 0 1.5.4 1.5 1.4s-.7 1.4-1.6 1.4zM15.4 7.1h4.6v1.2h-4.6zM17.8 9.6c-2.5 0-4.1 1.8-4.1 4.1 0 2.4 1.5 4.1 4.1 4.1 1.9 0 3.2-.9 3.8-2.7h-2c-.2.6-.9.9-1.7.9-1.1 0-1.8-.6-1.9-1.8H22c.2-2.6-1.2-4.6-4.2-4.6zm-1.8 3.2c.1-.9.7-1.5 1.7-1.5.9 0 1.5.5 1.6 1.5h-3.3z"/></svg>',
   li: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.1c.5-1 1.8-1.9 3.6-1.9 3.9 0 4.6 2.5 4.6 5.8v5.5h-4v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v5h-4v-11z"/></svg>',
   sun: '<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  grid: '<svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/><rect x="9.1" y="2.5" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="9.1" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/><rect x="9.1" y="9.1" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/></svg>',
   moon: '<svg viewBox="0 0 16 16" fill="none"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   flip: '<svg viewBox="0 0 16 16" fill="none" width="14"><path d="M13 6.5A5.5 5.5 0 0 0 3.2 4.6M3 9.5a5.5 5.5 0 0 0 9.8 1.9M3 2.5v2.6h2.6M13 13.5v-2.6h-2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
@@ -56,7 +57,7 @@ async function loadMark() {
 function setLang(l) {
   lang = l; S.lang = l; LS.set(LKEY, l); save(true);
   document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
-  $('#langBtn').textContent = t('lang');
+  $('#langBtn').textContent = t('lang'); paintMenu();
   $('#hubYear').textContent = t('hubYear');
   route(true);
 }
@@ -68,27 +69,32 @@ function intro(force) {
   SS.set('zs-intro', '1');
   el.classList.remove('out');
   const m = $('.mark', el); m.innerHTML = MARK + '<div class="sheen"></div>';
-  const ease = 'cubic-bezier(.65,0,.35,1)', out = 'cubic-bezier(.16,1,.3,1)';
+  const soft = 'cubic-bezier(.22,1,.36,1)', glide = 'cubic-bezier(.45,0,.25,1)';
   const halo = $('.halo', el); halo.getAnimations().forEach(a => a.cancel());
-  halo.animate([{opacity: 0, transform: 'scale(.6)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 2600, easing: out, fill: 'forwards'});
-  m.animate([{opacity: 0, transform: 'scale(.94)', filter: 'blur(8px)'}, {opacity: 1, transform: 'scale(1)', filter: 'blur(0)'}], {duration: 1600, easing: out, fill: 'forwards'});
-  $$('path', m).forEach((p, i) => {
-    const len = Math.ceil(p.getTotalLength()) + 2;
-    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-    p.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 1700, delay: 200 + i * 220, easing: ease, fill: 'forwards'});
-    p.animate([{fillOpacity: 0, strokeOpacity: 1}, {fillOpacity: 1, strokeOpacity: 0}], {duration: 1000, delay: 1500 + i * 140, easing: out, fill: 'forwards'});
-  });
-  $('.sheen', m).animate([{opacity: 0, backgroundPosition: '160% 0'}, {opacity: 1, offset: .25}, {opacity: 1, offset: .75}, {opacity: 0, backgroundPosition: '-60% 0'}],
-    {duration: 1400, delay: 2500, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards'});
-  clearTimeout(intro.t); intro.t = setTimeout(endIntro, 4200);
+  // one continuous, soft motion: the halo breathes in, the mark rises out of a blur
+  halo.animate([{opacity: 0, transform: 'scale(.7)'}, {opacity: 1, transform: 'scale(1)'}], {duration: 2800, easing: soft, fill: 'forwards'});
+  m.animate([{opacity: 0, transform: 'translateY(16px) scale(.96)', filter: 'blur(16px)'},
+             {opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)'}], {duration: 1900, delay: 150, easing: soft, fill: 'both'});
+  $$('path', m).forEach((p, i) => p.animate([{fillOpacity: 0}, {fillOpacity: 1}], {duration: 1500, delay: 250 + i * 90, easing: glide, fill: 'both'}));
+  m.animate([{transform: 'scale(1)'}, {transform: 'scale(1.015)'}, {transform: 'scale(1)'}], {duration: 2400, delay: 2050, easing: glide, composite: 'add'});
+  $('.sheen', m).animate([{opacity: 0, backgroundPosition: '160% 0'}, {opacity: .9, offset: .35}, {opacity: .9, offset: .65}, {opacity: 0, backgroundPosition: '-60% 0'}],
+    {duration: 1800, delay: 1500, easing: glide, fill: 'forwards'});
+  clearTimeout(intro.t); intro.t = setTimeout(endIntro, 3900);
 }
-function endIntro() { clearTimeout(intro.t); const m = $('#intro .mark'); m && m.animate([{transform: 'scale(1)', opacity: 1}, {transform: 'scale(1.08)', opacity: 0, filter: 'blur(6px)'}], {duration: 700, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards'}); $('#intro').classList.add('out'); if (route.cur === 'hub') renderHub(); }
+function endIntro() {
+  clearTimeout(intro.t); const m = $('#intro .mark');
+  m && m.animate([{opacity: 1, transform: 'scale(1)', filter: 'blur(0)'}, {opacity: 0, transform: 'scale(1.03)', filter: 'blur(10px)'}], {duration: 1000, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards'});
+  setTimeout(() => { $('#intro').classList.add('out'); if (route.cur === 'hub') renderHub(); }, 280);
+}
+
+function paintMenu() { const b = $('#menuBtn'); if (b) { b.innerHTML = `${ICON.grid}<span>${t('menu')}</span>`; b.setAttribute('aria-label', t('menu')); } }
 
 /* ---------------- router ---------------- */
 function route(soft) {
   const h = location.hash.replace(/^#\/?/, '');
   const [name] = h.split('/');
   $$('.view').forEach(v => v.classList.remove('on'));
+  document.body.dataset.route = ['brief', 'profile', 'portfolio'].includes(name) ? name : 'hub';
   closeDeck(true);
   if (name === 'portfolio') { route.cur = 'hub'; $('#view-hub').classList.add('on'); renderHub(); openDeck(); return; }
   if (name === 'brief') { route.cur = 'brief'; $('#view-brief').classList.add('on'); renderBrief(!soft); return; }
@@ -455,24 +461,41 @@ function renderProfile() {
 let di = 0, wheelLock = 0;
 function openDeck() {
   const d = $('#deck'); const n = C.portfolio.pages;
+  const nn = i => String(i + 1).padStart(2, '0');
   if (!d.dataset.built) {
-    d.innerHTML = `<div class="top"><span class="t">${t('portfolioTitle').toUpperCase()}</span><button class="ib" id="dClose" aria-label="${t('close')}">${ICON.close}</button></div>
-      <div class="stage">${Array.from({length: n}, (_, i) => `<figure class="slide" data-i="${i}"><img alt="Portfolio page ${i + 1}" decoding="async" data-src="assets/portfolio/${String(i + 1).padStart(2, '0')}.webp"></figure>`).join('')}</div>
+    d.innerHTML = `<div class="prog"><i id="dProg"></i></div>
+      <div class="top"><span class="t">${t('portfolioTitle').toUpperCase()}</span><button class="ib" id="dClose" aria-label="${t('close')}">${ICON.close}</button></div>
+      <div class="glow" id="dGlow"></div>
+      <div class="stage">${Array.from({length: n}, (_, i) => `<figure class="slide" data-i="${i}"><img alt="Portfolio page ${i + 1}" decoding="async" data-srcset="assets/portfolio/${nn(i)}-1920.webp 1920w, assets/portfolio/${nn(i)}-3840.webp 3840w" data-src="assets/portfolio/${nn(i)}-1920.webp"></figure>`).join('')}</div>
+      <div class="ov" id="dOv"><div class="ov-grid">${Array.from({length: n}, (_, i) => `<button class="th" data-i="${i}" style="--k:${i}" aria-label="Page ${i + 1}"><img loading="lazy" src="assets/portfolio/t${nn(i)}.webp" alt=""><span>${nn(i)}</span></button>`).join('')}</div></div>
       <p class="kbd">${t('swipe')}</p>
-      <div class="bar"><div class="in-hud"><button class="ib" id="dPrev" aria-label="Previous">${ICON.back}</button><span class="ct" id="dCt"></span><button class="ib" id="dNext" aria-label="Next">${ICON.arrow}</button><a class="ib" href="${C.portfolio.pdf}" download aria-label="${t('download')}" title="${t('download')}">${ICON.down}</a></div></div>`;
+      <div class="bar"><div class="in-hud"><button class="ib" id="dPrev" aria-label="Previous">${ICON.back}</button><span class="ct" id="dCt"></span><button class="ib" id="dNext" aria-label="Next">${ICON.arrow}</button><button class="ib" id="dGrid" aria-label="All pages" title="All pages">${ICON.grid}</button><a class="ib" href="${C.portfolio.pdf}" download aria-label="${t('download')}" title="${t('download')}">${ICON.down}</a></div></div>`;
     d.dataset.built = '1';
     $('#dClose').onclick = () => { location.hash = '#hub'; };
     $('#dPrev').onclick = () => deckGo(di - 1); $('#dNext').onclick = () => deckGo(di + 1);
-    let x0 = null; d.addEventListener('pointerdown', e => x0 = e.clientX); d.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) deckGo(di + ((dx < 0) !== (lang === 'ar') ? 1 : -1)); });
-    d.addEventListener('wheel', e => { const now = Date.now(); if (now < wheelLock) return; if (Math.abs(e.deltaY) + Math.abs(e.deltaX) > 20) { wheelLock = now + 650; deckGo(di + ((e.deltaY || e.deltaX) > 0 ? 1 : -1)); } }, {passive: true});
+    $('#dGrid').onclick = () => d.classList.toggle('grid');
+    $$('.th', d).forEach(b => b.onclick = () => { d.classList.remove('grid'); deckGo(+b.dataset.i); });
+    // drag: the open slide follows the finger, then settles or turns the page
+    let x0 = null, dx = 0, cur = null; const rtl = () => lang === 'ar';
+    d.addEventListener('pointerdown', e => { if (e.target.closest('.bar,.top,.ov') || d.classList.contains('grid')) return; x0 = e.clientX; dx = 0; cur = $('.slide.cur', d); cur && cur.classList.add('drag'); });
+    d.addEventListener('pointermove', e => { if (x0 === null || !cur) return; dx = e.clientX - x0; cur.style.transform = `translateX(${dx * .55}px) rotateY(${dx * -.018}deg) scale(${1 - Math.min(Math.abs(dx), 400) / 4000})`; });
+    const up = () => { if (x0 === null) return; x0 = null; if (cur) { cur.classList.remove('drag'); cur.style.transform = ''; } if (Math.abs(dx) > 60) deckGo(di + ((dx < 0) !== rtl() ? 1 : -1)); dx = 0; };
+    d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up); d.addEventListener('pointerleave', up);
+    d.addEventListener('wheel', e => { if (d.classList.contains('grid')) return; const now = Date.now(); if (now < wheelLock) return; if (Math.abs(e.deltaY) + Math.abs(e.deltaX) > 20) { wheelLock = now + 900; deckGo(di + ((e.deltaY || e.deltaX) > 0 ? 1 : -1)); } }, {passive: true});
   }
-  d.classList.add('on'); requestAnimationFrame(() => d.classList.add('show')); deckGo(di);
+  d.classList.remove('grid'); d.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('show'))); deckGo(di, true);
 }
-function closeDeck(quiet) { const d = $('#deck'); if (!d.classList.contains('on')) return; d.classList.remove('show'); setTimeout(() => d.classList.remove('on'), quiet ? 0 : 500); }
-function deckGo(i) {
-  const n = C.portfolio.pages; di = Math.max(0, Math.min(n - 1, i));
-  $$('#deck .slide').forEach((s, k) => { s.classList.toggle('cur', k === di); if (Math.abs(k - di) <= 2) { const im = $('img', s); if (!im.src) im.src = im.dataset.src; } });
+function closeDeck(quiet) { const d = $('#deck'); if (!d.classList.contains('on')) return; d.classList.remove('show', 'grid'); setTimeout(() => d.classList.remove('on'), quiet ? 0 : 600); }
+function deckGo(i, first) {
+  const n = C.portfolio.pages; const prev = di; di = Math.max(0, Math.min(n - 1, i));
+  $$('#deck .slide').forEach((s, k) => {
+    s.classList.toggle('cur', k === di); s.classList.toggle('before', k < di); s.classList.toggle('after', k > di);
+    s.classList.toggle('near', Math.abs(k - di) === 1 || k === prev);
+    if (Math.abs(k - di) <= 2) { const im = $('img', s); if (!im.getAttribute('src')) { im.onload = () => s.classList.add('ld'); im.sizes = s.getBoundingClientRect().width ? `${Math.round(s.getBoundingClientRect().width)}px` : '100vw'; im.srcset = im.dataset.srcset; im.src = im.dataset.src; } }
+  });
   $('#dCt').textContent = `${String(di + 1).padStart(2, '0')} / ${n}`;
+  $('#dProg').style.transform = `scaleX(${(di + 1) / n})`;
+  $$('#deck .th').forEach((b, k) => b.classList.toggle('cur', k === di));
 }
 document.addEventListener('keydown', e => {
   if ($('#deck').classList.contains('on')) {
@@ -487,13 +510,17 @@ document.addEventListener('keydown', e => {
 async function boot() {
   await loadMark();
   document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  $('#langBtn').textContent = t('lang'); $('#hubYear').textContent = t('hubYear');
+  $('#langBtn').textContent = t('lang'); $('#hubYear').textContent = t('hubYear'); paintMenu();
   $('#langBtn').onclick = () => setLang(lang === 'ar' ? 'en' : 'ar');
   const paintTheme = () => { const light = document.documentElement.dataset.theme === 'light'; $('#themeBtn').innerHTML = light ? ICON.moon : ICON.sun; $('#themeBtn').setAttribute('aria-label', light ? 'Dark theme' : 'White theme'); document.querySelector('meta[name=theme-color]').content = light ? '#F6F5F9' : '#08050E'; };
   $('#themeBtn').onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = next; LS.set('zs-theme', next); paintTheme(); };
   paintTheme();
   $('#skip').onclick = endIntro;
-  window.addEventListener('hashchange', () => route());
+  // page-to-page transition (View Transitions where supported, plain swap elsewhere)
+  window.addEventListener('hashchange', () => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(() => route()); else route();
+  });
   route();
   if (!location.hash || location.hash === '#hub' || location.hash === '#/') intro(); else $('#intro').classList.add('out');
 }

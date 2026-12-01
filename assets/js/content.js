@@ -4,7 +4,7 @@ window.ZS = window.ZS || {};
 
 ZS.ui = {
   en: {
-    hubYear: 'CLIENT HUB 2026', skip: 'Skip intro', replay: 'Replay intro',
+    hubYear: 'CLIENT HUB 2026', menu: 'Menu', skip: 'Skip intro', replay: 'Replay intro',
     eyebrow: 'CLIENT SPACE 2026', hubTitle: 'What would you like to open?',
     hubSub: 'Start your project brief, or get to know my work first.',
     tBrief: 'Start your brief', tBriefSub: 'About 15 minutes',
@@ -39,7 +39,7 @@ ZS.ui = {
     lang: 'العربية',
   },
   ar: {
-    hubYear: 'مساحة العملاء 2026', skip: 'تخطّي المقدمة', replay: 'إعادة المقدمة',
+    hubYear: 'مساحة العملاء 2026', menu: 'القائمة', skip: 'تخطّي المقدمة', replay: 'إعادة المقدمة',
     eyebrow: 'مساحة العملاء 2026', hubTitle: 'ماذا تودّ أن تفتح؟',
     hubSub: 'ابدأ استبيان مشروعك، أو تعرّف على أعمالي أولاً.',
     tBrief: 'ابدأ الاستبيان', tBriefSub: 'حوالي 15 دقيقة',
