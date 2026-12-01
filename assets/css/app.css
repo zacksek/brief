@@ -761,3 +761,9 @@ html[data-theme=light] .rf{background:#F1F0F5}
 .lk-add{margin-top:10px;display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--turq);font:inherit;font-size:13px;cursor:pointer;padding:6px 2px}
 .lk-add svg{width:14px;height:14px}
 html[data-theme=light] .lk{background:#fff}
+/* Profile tile logo: width-based sizing + absolute centring (iOS Safari resolves % heights in grid faces wrongly) */
+.f-profile{position:relative}
+.f-profile .glyph{position:absolute!important;left:50%;top:50%;width:36%!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;display:block!important;transform:translate(-50%,-50%)}
+.f-profile .glyph svg{display:block;width:100%!important;height:auto!important}
+.tile:hover .f-profile .glyph{animation:none}
+.tile:hover .f-profile .glyph svg{animation:breathe 1.6s var(--out)}
