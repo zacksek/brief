@@ -728,3 +728,36 @@ body.deck-open .ambient *,body.deck-open .view *{animation-play-state:paused!imp
 ::view-transition-old(root){animation:vtOut .4s cubic-bezier(.65,0,.35,1) both}
 @keyframes vtOut{to{opacity:0;transform:scale(.99)}}
 @media (max-width:700px){.pill,.deck .bar .in-hud,.hud .in-hud{backdrop-filter:none;-webkit-backdrop-filter:none}.deck .bar .in-hud{background:rgba(14,10,22,.96)}}
+/* reference images under each visual-taste question */
+.refs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.rf-list{display:contents}
+.rf{position:relative;margin:0;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:#111}
+.rf.rf-new{animation:rfIn .5s var(--out) both}
+@keyframes rfIn{from{opacity:0;transform:scale(.85)}}
+.rf-im{position:absolute;inset:0;background:center/cover no-repeat}
+.rf-rm{position:absolute;inset-block-start:4px;inset-inline-end:4px;width:20px;height:20px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(10,6,16,.72);color:#fff;cursor:pointer;opacity:0;transition:opacity .25s}
+.rf-rm svg{width:10px;height:10px}
+.rf:hover .rf-rm,.rf:focus-within .rf-rm{opacity:1}
+@media (hover:none){.rf-rm{opacity:1}}
+.rf-add{display:inline-flex;align-items:center;gap:8px;height:64px;padding:0 16px;border-radius:10px;border:1px dashed var(--line-2);cursor:pointer;font-size:12px;letter-spacing:.02em;color:inherit;opacity:.85;transition:border-color .3s,background .3s,opacity .3s}
+.rf-add svg{width:16px;height:16px}
+.rf-add:hover,.rf-add.over,.rf-add:focus-visible{opacity:1;border-color:var(--turq);background:rgba(80,183,176,.06)}
+html[data-theme=light] .rf{background:#F1F0F5}
+/* link list (competitors) */
+.lk-list{display:grid;gap:8px}
+.lk{display:grid;grid-template-columns:42px 1fr 36px;align-items:center;border:1px solid var(--line-2);border-radius:12px;background:var(--field,rgba(255,255,255,.03));transition:border-color .3s,opacity .22s,transform .22s}
+.lk:focus-within{border-color:var(--turq)}
+.lk.lk-new{animation:lkIn .45s var(--out) both}
+.lk.out{opacity:0;transform:translateY(-4px)}
+@keyframes lkIn{from{opacity:0;transform:translateY(-6px)}}
+.lk-ic{display:grid;place-items:center;width:42px;height:44px;opacity:.75}
+.lk-ic svg{width:17px;height:17px}
+.lk-ic.pop{animation:lkPop .4s var(--out)}
+@keyframes lkPop{from{transform:scale(.6);opacity:0}}
+.lk-in{border:0;background:none;outline:none;height:44px;font:inherit;font-size:14px;color:inherit;min-width:0;padding:0}
+.lk-rm{width:28px;height:28px;border:0;background:none;color:inherit;opacity:.45;cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:opacity .2s,background .2s}
+.lk-rm:hover{opacity:1;background:rgba(127,127,127,.12)}
+.lk-rm svg{width:11px;height:11px}
+.lk-add{margin-top:10px;display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--turq);font:inherit;font-size:13px;cursor:pointer;padding:6px 2px}
+.lk-add svg{width:14px;height:14px}
+html[data-theme=light] .lk{background:#fff}

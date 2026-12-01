@@ -55,20 +55,22 @@ const CSS = `
 .pdfroot .packc b{font:700 9.6pt Poppins,sans-serif;color:${NAVY};letter-spacing:.3pt}
 .pdfroot .packc span{font-size:9pt;color:${NAVY}}
 .pdfroot .packc em{font-style:normal;font:700 12pt Poppins,sans-serif;color:${MINT}}
+.pdfroot .p-links div{display:flex;gap:10pt;align-items:baseline;padding:3.5pt 0;border-bottom:.5pt solid #ECECF1;font-size:9pt;color:${NAVY}}.pdfroot .p-links b{min-width:58pt;font:600 8.4pt Poppins,sans-serif;color:${MINT}}.pdfroot .p-links span{word-break:break-all}
 .pdfroot .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin-top:6pt}
 .pdfroot .thumbs figure{margin:0}
 .pdfroot .thumbs .im{height:84pt;border-radius:6pt;background:#F1F1F4 center/cover no-repeat}
+.pdfroot .thumbs.refs{margin:-2pt 0 10pt 26pt}[dir=rtl] .pdfroot .thumbs.refs,.pdfroot[dir=rtl] .thumbs.refs{margin:-2pt 26pt 10pt 0}.pdfroot .thumbs.refs .im{height:74pt}
 .pdfroot .thumbs figcaption{font-size:6.8pt;color:${GREY};margin-top:3pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pdfroot .end{margin-top:14pt;padding:12pt 14pt;border-radius:9pt;background:#F5F6F7;font-size:8.6pt;line-height:14pt;color:${NAVY}}
 .pdfroot .end b{color:${TEAL}}
 `;
 const T = {
   en: {title: 'BRAND IDENTITY\nQUESTIONNAIRE', inner: 'Client Brief', date: 'Brief Date', tab: 'Client Brief\nPREPARED BY :', part: 'PART',
-       details: 'Client details', cont: '(continued)', none: 'Not answered', files: 'Uploaded files', link: 'Large files link', pack: 'Selected pack',
+       details: 'Client details', cont: '(continued)', none: 'Not answered', files: 'Uploaded files', link: 'Large files link', need: 'Project', refs: 'Reference images',
        end: (r, d) => `<b>Reference ${r}</b> — Prepared ${d} through brief.zakariasekkine.com. The client confirmed that the information is accurate.`, foot: 'brief.zakariasekkine.com',
        labels: {fullName: 'Full name', email: 'Email', phone: 'Phone / WhatsApp', company: 'Brand / company', country: 'Country / city', links: 'Website / social', contact: 'Preferred contact'}},
   ar: {title: 'استبيان الهوية\nالبصرية', inner: 'استبيان العميل', date: 'تاريخ الاستبيان', tab: 'استبيان العميل\nمُعَدّ من :', part: 'PART',
-       details: 'معلومات العميل', cont: '(تابع)', none: 'لم تتم الإجابة', files: 'الملفات المرفوعة', link: 'رابط الملفات الكبيرة', pack: 'الباقة المختارة',
+       details: 'معلومات العميل', need: 'المشروع', refs: 'صور مرجعية', cont: '(تابع)', none: 'لم تتم الإجابة', files: 'الملفات المرفوعة', link: 'رابط الملفات الكبيرة', pack: 'الباقة المختارة',
        end: (r, d) => `<b>المرجع ${r}</b> — أُعدّ بتاريخ ${d} عبر brief.zakariasekkine.com. أكّد العميل صحة المعلومات.`, foot: 'brief.zakariasekkine.com',
        labels: {fullName: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف / واتساب', company: 'العلامة / الشركة', country: 'الدولة / المدينة', links: 'الموقع / التواصل', contact: 'وسيلة التواصل'}},
 };
@@ -88,7 +90,8 @@ ZS.pdf = {async make(S, lang) {
   const dateLong = when.toLocaleDateString(lang === 'ar' ? 'ar-QA-u-nu-latn' : 'en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
   const dateShort = when.toLocaleDateString('en-GB').replace(/\//g, ' - ');
   const brand = a.company || a.nameSpelling || (lang === 'ar' ? 'علامة جديدة' : 'New brand');
-  const pack = ZS.packs.find(p => p.id === a.pack);
+  const catF = ZS.steps.find(s => s.id === 'brand').fields.find(f => f.id === 'category');
+  const need = a.category ? (a.category === 'other' ? (a.categoryOther || ZS.display(catF, a.category)) : ZS.display(catF, a.category)) : '';
   const root = document.createElement('div'); root.className = 'pdfroot'; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; root.lang = lang;
   document.body.appendChild(root);
   const pages = [];
@@ -101,7 +104,7 @@ ZS.pdf = {async make(S, lang) {
         <div><span>${esc(a.fullName)}</span><span dir="ltr">${esc(a.phone)}</span></div>
         <div><span>${esc(brand)}</span><span>${esc(a.country)}</span></div>
         <div><span>${lang === 'ar' ? 'التاريخ' : 'Date'}</span><span>${esc(dateShort)}</span></div>
-        <div><span>${esc(t.pack)}</span><span>${esc(pack ? pack.name : '—')}</span></div></div></div>` : `
+        <div><span>${esc(t.need)}</span><span>${esc(need || '—')}</span></div></div></div>` : `
       <div class="ihead"><div class="slogo">${MARK}</div><h2>${esc(t.inner)}</h2><div class="strip"># ${esc(ref)} — ${esc(brand)}</div><div class="rule"></div></div>`) +
       `<div class="foot"></div><div class="pn"></div><div class="fl">${t.foot}</div><div class="body" style="top:${cover ? 284 : 92}pt;bottom:${H - BODY_BOTTOM}pt"></div>`;
     root.appendChild(pg); pages.push(pg); return pg.querySelector('.body');
@@ -141,15 +144,19 @@ ZS.pdf = {async make(S, lang) {
       if (f.when && !f.when(a)) continue;
       const v = a[f.id];
       let ans;
-      if (f.type === 'packs') ans = pack ? `<div class="packc"><div><b>${pack.name}</b> <span>— ${esc(L(pack.sub))}${a.express ? ' + Express' : ''}</span></div><em>${ZS.config.showPrices && pack.price ? pack.price : ''}</em></div>` : null;
-      else if (['multi', 'checks', 'logostyle'].includes(f.type) || f.type === 'choice') {
+      if (['multi', 'checks', 'logostyle'].includes(f.type) || f.type === 'choice') {
         const vals = v === undefined || v === null || v === '' ? [] : (Array.isArray(v) ? v : [v]); const items = vals.map(x => ZS.display(f, f.type === 'choice' ? x : [x])).filter(Boolean); ans = items.length ? `<div class="p-chips">${items.map(x => `<span class="p-chip">${esc(x)}</span>`).join('')}</div>` : null;
+      } else if (f.type === 'links') {
+        const l = (v || []).map(x => x.trim()).filter(Boolean);
+        ans = l.length ? `<div class="p-links">${l.map(u => `<div><b>${esc(ZS.platform(u)[1] || '')}</b><span dir="ltr">${esc(u)}</span></div>`).join('')}</div>` : null;
       } else if (f.type === 'toggle') { const d = ZS.display(f, v); ans = d ? `<div class="p-chips"><span class="p-chip">${esc(d)}</span></div>` : null; }
-      const isTxt = !['packs', 'multi', 'checks', 'logostyle', 'choice', 'toggle'].includes(f.type);
-      const ansHtml = isTxt ? `<div class="a txt ${v ? '' : 'none'}" ${['url', 'email', 'tel'].includes(f.type) ? 'dir="ltr"' : 'dir="auto"'}>${esc(v || t.none)}</div>`
+      const isTxt = !['links', 'multi', 'checks', 'logostyle', 'choice', 'toggle'].includes(f.type);
+      const ansHtml = isTxt ? `<div class="a txt ${v ? '' : 'none'}" ${['url', 'email', 'tel'].includes(f.type) ? 'dir="ltr"' : 'dir="auto"'}>${esc(v || (f.refs && S.refs && (S.refs[f.id] || []).length ? t.refs + ' ↓' : t.none))}</div>`
                          : `<div class="a ${ans ? '' : 'none'}">${ans || esc(t.none)}</div>`;
       const block = `<div class="q"><div class="n">${String(++qn).padStart(2, '0')}</div><div class="qt">${esc(L(f.label))}</div>${ansHtml}</div>`;
       if (first) { place(`<div>${sec(L(s.title).join(' ').replace(/\.$/, ''))}${block}</div>`); first = false; } else place(block);
+      const refs = f.refs && S.refs && S.refs[f.id] ? S.refs[f.id].filter(r => r.thumb) : [];
+      for (let k = 0; k < refs.length; k += 4) place(`<div class="thumbs refs">${refs.slice(k, k + 4).map(r => `<figure><div class="im" style="background-image:url(${r.thumb})"></div></figure>`).join('')}</div>`);
     }
   }
   // files

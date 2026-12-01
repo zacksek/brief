@@ -26,20 +26,29 @@ const ICON = {
   li: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.1c.5-1 1.8-1.9 3.6-1.9 3.9 0 4.6 2.5 4.6 5.8v5.5h-4v-4.9c0-1.2 0-2.7-1.6-2.7s-1.9 1.3-1.9 2.6v5h-4v-11z"/></svg>',
   sun: '<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
   grid: '<svg viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/><rect x="9.1" y="2.5" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/><rect x="2.5" y="9.1" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/><rect x="9.1" y="9.1" width="4.4" height="4.4" rx="1.3" stroke="currentColor" stroke-width="1.4"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>',
+  plus: '<svg viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   moon: '<svg viewBox="0 0 16 16" fill="none"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   flip: '<svg viewBox="0 0 16 16" fill="none" width="14"><path d="M13 6.5A5.5 5.5 0 0 0 3.2 4.6M3 9.5a5.5 5.5 0 0 0 9.8 1.9M3 2.5v2.6h2.6M13 13.5v-2.6h-2.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
 /* ---------------- state ---------------- */
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2));
-const fresh = lang => ({v: 1, id: uid(), lang, step: -1, maxStep: 0, answers: {}, files: [], startedAt: new Date().toISOString(), submitted: null});
+const fresh = lang => ({v: 1, id: uid(), lang, step: -1, maxStep: 0, answers: {}, files: [], refs: {}, startedAt: new Date().toISOString(), submitted: null});
 let lang = LS.get(LKEY) || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
 let S = (() => { try { const s = JSON.parse(LS.get(KEY)); return s && s.v === 1 ? s : null; } catch (e) { return null; } })() || fresh(lang);
+S.refs = S.refs || {};
 for (const f of S.files) if (f.status === 'uploading' || f.status === 'local') { f.status = f.fileId ? 'done' : 'lost'; }
 let saveT;
 function save(now) {
   clearTimeout(saveT); setSaved(true);
-  const run = () => { LS.set(KEY, JSON.stringify(S)); setSaved(false); };
+  const run = () => {
+    let ok = true; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { ok = false; }
+    if (!ok) { const lite = {...S, refs: Object.fromEntries(Object.entries(S.refs || {}).map(([k, v]) => [k, v.map(r => ({...r, thumb: ''}))]))}; LS.set(KEY, JSON.stringify(lite)); }
+    setSaved(false);
+  };
   now ? run() : (saveT = setTimeout(run, 450));
 }
 function setSaved(busy) { const el = $('.hud .saved'); if (el) { el.classList.toggle('busy', busy); el.textContent = busy ? t('saving') : t('saved'); } }
@@ -176,7 +185,9 @@ function fieldHTML(f) {
     case 'text': case 'email': case 'tel': case 'url': case 'date':
       ctl = `<input class="in" id="f-${f.id}" name="${f.id}" type="${f.type === 'url' ? 'text' : f.type}" ${f.type === 'email' || f.type === 'tel' || f.type === 'url' ? 'dir="ltr"' : ''} ${f.auto ? `autocomplete="${f.auto}"` : ''} value="${esc(a || '')}"${ph}>`; break;
     case 'textarea':
-      ctl = `<textarea class="in" id="f-${f.id}" name="${f.id}" rows="${f.rows || 3}"${ph}>${esc(a || '')}</textarea>`; break;
+      ctl = `<textarea class="in" id="f-${f.id}" name="${f.id}" rows="${f.rows || 3}"${ph}>${esc(a || '')}</textarea>`;
+      if (f.refs) ctl += `<div class="refs"><div class="rf-list">${(S.refs[f.id] || []).map(refRow).join('')}</div><label class="rf-add" tabindex="0"><input type="file" accept="image/*" multiple hidden>${ICON.up}<span>${t('addImgs')}</span></label></div>`;
+      break;
     case 'choice': case 'multi':
       ctl = `<div class="chips" role="group">${f.options.map(([v, l]) => { const on = f.type === 'choice' ? a === v : (a || []).includes(v); return `<button type="button" class="chip" data-v="${v}" aria-pressed="${on}"><span class="tick"></span>${esc(L(l))}</button>`; }).join('')}</div>`; break;
     case 'checks':
@@ -188,6 +199,10 @@ function fieldHTML(f) {
       ctl = `<div class="styles">${ZS.logoStyles.map(s => { const i = (a || []).indexOf(s.id); return `<button type="button" class="style" data-v="${s.id}" aria-pressed="${i > -1}"><span class="num">${i > -1 ? i + 1 : ''}</span><span class="hd"><b>${esc(L(s.name))}</b><small>${s.en}</small></span><span class="lg">${s.logos.map(k => `<i style="-webkit-mask-image:url(assets/logos/${k}.svg);mask-image:url(assets/logos/${k}.svg)" role="img" aria-label="${k}"></i>`).join('')}</span></button>`; }).join('')}</div>`; break;
     case 'packs':
       ctl = `<div class="packs">${ZS.packs.map(p => `<button type="button" class="pack" data-v="${p.id}" aria-pressed="${a === p.id}"><span class="dot"></span><span class="nm"><b>${p.name}</b><span>${esc(L(p.sub))}</span>${p.tag ? `<em class="tag ${p.tag === 'Extra' ? 'x' : ''}">${p.tag}</em>` : ''}</span><span class="pr">${C.showPrices && p.price ? `<b>${p.price}</b>` : ''}<small>${esc(L(p.time))}</small></span><p>${esc(L(p.desc))}</p></button>`).join('')}</div>`; break;
+    case 'links': {
+      const rows = (a && a.length ? a : ['']);
+      ctl = `<div class="lk-list">${rows.map((u, i) => linkRow(u, i)).join('')}</div><button type="button" class="lk-add">${ICON.plus}<span>${t('addLink')}</span></button>`; break;
+    }
     case 'files':
       ctl = `<label class="drop" tabindex="0"><input type="file" multiple hidden id="fileIn"><span class="ic">${ICON.up}</span><b>${t('drop')}</b><span>${t('dropSub')}</span></label><div class="flist">${S.files.map(fileRow).join('')}</div>`; break;
   }
@@ -214,6 +229,8 @@ function bindStep(form, step) {
     if (f.type === 'packs') $$('.pack', box).forEach(b => b.onclick = () => { S.answers.pack = b.dataset.v; if (b.dataset.v !== 'premium') S.answers.express = false; clear(); save(); rerender(); });
     if (f.type === 'toggle') $('[data-toggle]', box).onclick = () => { S.answers[f.id] = !S.answers[f.id]; clear(); save(); rerender(); };
     if (f.type === 'files') bindFiles(box);
+    if (f.refs) bindRefs(box, f.id);
+    if (f.type === 'links') bindLinks(box, f.id);
   }
   const pdfB = $('#bPdf', form); if (pdfB) pdfB.onclick = () => downloadPdf();
   $$('[data-edit]', form).forEach(b => b.onclick = () => { S.returnToReview = true; go(+b.dataset.edit); });
@@ -297,14 +314,73 @@ function display(f, v) {
     case 'logostyle': return v.map(id => L(ZS.logoStyles.find(s => s.id === id).name)).join(lang === 'ar' ? '، ' : ', ');
     case 'packs': { const p = ZS.packs.find(x => x.id === v); return p ? `${p.name} — ${L(p.sub)}${C.showPrices && p.price ? ', ' + p.price : ''}` : v; }
     case 'toggle': return v ? (lang === 'ar' ? 'نعم' : 'Yes') : null;
+    case 'links': { const l = (v || []).map(x => x.trim()).filter(Boolean); return l.length ? l.join('\n') : null; }
     case 'files': return S.files.filter(x => x.status !== 'error' && x.status !== 'lost').map(x => x.name).join('\n') || null;
-    default: return String(v);
+    default: { const n = f.refs ? (S.refs[f.id] || []).length : 0; return n ? `${String(v || '').trim()}${String(v || '').trim() ? ' · ' : ''}${t('imgCount')(n)}` : String(v); }
   }
 }
 ZS.display = (f, v) => display(f, v);
 function reviewHTML() {
   return `<div class="rv">${STEPS.slice(0, -1).map((s, i) => `<section class="rvs"><header><b><span class="eyebrow">${String(i + 1).padStart(2, '0')}</span>${esc(L(s.title).join(' ').replace(/\.$/, ''))}</b><button type="button" data-edit="${i}">${t('edit')}</button></header><dl>${
-    s.fields.filter(f => visible(f) && f.label).map(f => { const d = display(f, f.type === 'files' ? 1 : S.answers[f.id]); return `<dt>${esc(L(f.label))}</dt><dd class="${d ? '' : 'no'}">${esc(d || t('empty'))}</dd>`; }).join('')}</dl></section>`).join('')}</div>`;
+    s.fields.filter(f => visible(f) && f.label).map(f => { const d = display(f, f.type === 'files' ? 1 : (f.refs && (S.refs[f.id] || []).length && !S.answers[f.id] ? ' ' : S.answers[f.id])); return `<dt>${esc(L(f.label))}</dt><dd class="${d ? '' : 'no'}">${esc(d || t('empty'))}</dd>`; }).join('')}</dl></section>`).join('')}</div>`;
+}
+
+/* ---------------- link lists (competitors' Instagram, Facebook, sites…) ---------------- */
+const platform = u => { const h = String(u || '').toLowerCase();
+  if (/instagram\.com|instagr\.am|^@/.test(h)) return ['ig', 'Instagram']; if (/facebook\.com|fb\.com|fb\.me/.test(h)) return ['fb', 'Facebook'];
+  if (/tiktok\.com/.test(h)) return ['tt', 'TikTok']; if (/linkedin\.com/.test(h)) return ['li', 'LinkedIn']; return ['globe', h ? t('website') : '']; };
+ZS.platform = platform;
+function linkRow(u, i) { const [ic, nm] = platform(u);
+  return `<div class="lk" data-i="${i}"><span class="lk-ic" title="${esc(nm)}">${ICON[ic]}</span><input class="lk-in" type="text" dir="ltr" inputmode="url" autocomplete="off" spellcheck="false" placeholder="instagram.com/brand · facebook.com/brand" value="${esc(u)}"><button type="button" class="lk-rm" aria-label="${t('remove')}">${ICON.close}</button></div>`; }
+function bindLinks(box, id) {
+  const list = $('.lk-list', box), MAX = 10;
+  const get = () => $$('.lk-in', list).map(x => x.value);
+  const commit = () => { S.answers[id] = get().filter(x => x.trim()).length ? get() : []; save(); };
+  const wire = () => {
+    $$('.lk', list).forEach(row => {
+      const inp = $('.lk-in', row), ic = $('.lk-ic', row);
+      inp.oninput = () => { const [k, nm] = platform(inp.value); if (ic.dataset.k !== k) { ic.dataset.k = k; ic.innerHTML = ICON[k]; ic.classList.remove('pop'); void ic.offsetWidth; ic.classList.add('pop'); } ic.title = nm; commit(); };
+      inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('.lk-add', box).click(); } };
+      $('.lk-rm', row).onclick = () => { if ($$('.lk', list).length === 1) { inp.value = ''; inp.oninput(); return; } row.classList.add('out'); setTimeout(() => { row.remove(); commit(); }, 220); };
+    });
+  };
+  $('.lk-add', box).onclick = () => {
+    const n = $$('.lk', list).length; if (n >= MAX) return;
+    const last = $$('.lk-in', list).pop(); if (last && !last.value.trim()) { last.focus(); return; }
+    list.insertAdjacentHTML('beforeend', linkRow('', n)); const row = list.lastElementChild; row.classList.add('lk-new'); wire(); $('.lk-in', row).focus();
+  };
+  wire();
+}
+
+/* ---------------- reference images (visual taste) ---------------- */
+const REF_MAX = 6;
+function refRow(r) { return `<figure class="rf" data-k="${r.key}"><span class="rf-im" style="background-image:url(${r.thumb})"></span><button type="button" class="rf-rm" aria-label="${t('remove') || 'Remove'}">${ICON.close}</button></figure>`; }
+async function refThumb(file) {
+  const bmp = await createImageBitmap(file); const s = Math.min(1, 560 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .8);
+}
+function bindRefs(box, id) {
+  const list = $('.rf-list', box), input = $('.rf-add input', box), add = $('.rf-add', box);
+  const paint = () => { list.innerHTML = (S.refs[id] || []).map(refRow).join(''); bindRm(); };
+  const bindRm = () => $$('.rf-rm', list).forEach(b => b.onclick = () => { const k = b.closest('.rf').dataset.k; S.refs[id] = (S.refs[id] || []).filter(r => r.key !== k); save(); paint(); });
+  const addAll = async files => {
+    box.classList.remove('bad');
+    for (const file of files) {
+      if (!/^image\//.test(file.type)) { showErr(box, `${file.name}: ${t('errType')}`); continue; }
+      const arr = S.refs[id] = S.refs[id] || [];
+      if (arr.length >= REF_MAX) { showErr(box, t('refMax')(REF_MAX)); break; }
+      try { arr.push({key: uid(), name: file.name, thumb: await refThumb(file)}); } catch (e) { showErr(box, `${file.name}: ${t('errType')}`); continue; }
+      paint(); const last = list.lastElementChild; if (last) last.classList.add('rf-new');
+    }
+    save();
+  };
+  input.onchange = () => { addAll([...input.files]); input.value = ''; };
+  add.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } };
+  ['dragenter', 'dragover'].forEach(ev => box.addEventListener(ev, e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); add.classList.add('over'); } }));
+  ['dragleave', 'drop'].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); add.classList.remove('over'); }));
+  box.addEventListener('drop', e => addAll([...e.dataTransfer.files]));
+  bindRm();
 }
 
 /* ---------------- files ---------------- */

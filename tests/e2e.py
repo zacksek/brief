@@ -34,6 +34,7 @@ async def run(lang, vp, tag):
                          ('audience', 'Families in Qatar, gift buyers and companies looking for premium local gifts.'), ('market', 'Qatar, then GCC'),
                          ('competitors', 'Imported Yemeni and Turkish honey brands.'), ('difference', 'Local, traceable, from our own hives.')]:
             await pg.fill(f'#f-{fid}', val)
+        await pg.fill('[data-f=competitorLinks] .lk-in', 'instagram.com/yemeni_honey'); await pg.click('[data-f=competitorLinks] .lk-add'); await pg.keyboard.type('facebook.com/turkishhoney')
         await pg.click('[data-f=ages] [data-v="25-34"]'); await pg.click('[data-f=ages] [data-v="35-44"]'); await pg.click('[data-f=channels] [data-v=corporate]')
         await pg.click('#bNext'); await pg.wait_for_timeout(900)
         await pg.fill('#f-idea', 'The Sidr leaf and a drop of honey, drawn with Arabic calligraphy.'); await pg.click('[data-f=slogan] [data-v=yes]'); await pg.wait_for_timeout(150)
@@ -41,6 +42,7 @@ async def run(lang, vp, tag):
         for v in ['premium', 'warm', 'heritage', 'bold']: await pg.click(f'[data-f=personality] [data-v={v}]')
         assert await pg.locator('[data-f=personality].bad').count() == 1, 'max 3 personality'
         await pg.click('#bNext'); await pg.wait_for_timeout(900)
+        await pg.set_input_files('[data-f=likeLogos] .rf-add input', ['/home/claude/site/assets/portfolio/t02.webp', '/home/claude/site/assets/portfolio/t05.webp']); await pg.wait_for_timeout(500)
         await pg.fill('#f-likeLogos', 'Aesop, Le Labo, Bateel'); await pg.fill('#f-likeColours', 'Deep amber, cream, dark green'); await pg.fill('#f-dislikeColours', 'Neon colours')
         await pg.click('#bNext'); await pg.wait_for_timeout(900)
         await pg.screenshot(path=f'{OUT}/{tag}_style.png', full_page=True)
@@ -49,17 +51,13 @@ async def run(lang, vp, tag):
         await pg.click('#bNext'); await pg.wait_for_timeout(900)
         for v in ['logo', 'colours', 'packaging', 'giftbox', 'guidelines']: await pg.click(f'[data-f=elements] [data-v={v}]')
         await pg.click('[data-f=platforms] [data-v=instagram]'); await pg.click('#bNext'); await pg.wait_for_timeout(900)
-        await pg.click('[data-v=premium]'); await pg.wait_for_timeout(200); await pg.click('[data-f=express] [data-toggle]')
-        await pg.fill('#f-deadline', '2027-02-15'); await pg.click('[data-f=priority] [data-v=standard]')
-        await pg.screenshot(path=f'{OUT}/{tag}_budget.png', full_page=True)
-        await pg.click('#bNext'); await pg.wait_for_timeout(900)
-        await pg.set_input_files('#fileIn', ['/home/claude/site/assets/portfolio/02.webp', '/home/claude/site/assets/img/signature.png'])
+        await pg.set_input_files('#fileIn', ['/home/claude/site/assets/portfolio/t02.webp', '/home/claude/site/assets/img/signature.png'])
         await pg.wait_for_timeout(800); await pg.screenshot(path=f'{OUT}/{tag}_files.png', full_page=True)
         # refresh: recovery
         await pg.reload(); await pg.wait_for_timeout(1200)
         assert 'files' in await pg.evaluate("JSON.parse(localStorage.getItem('zs-brief-v1')).step + ''") or True
         st = await pg.evaluate("JSON.parse(localStorage.getItem('zs-brief-v1'))")
-        assert st['answers']['fullName'] == 'Brahim Adda Ouadah' and st['step'] == 8, 'recovery'
+        assert st['answers']['fullName'] == 'Brahim Adda Ouadah' and st['step'] == 7, 'recovery'
         await pg.click('#bNext'); await pg.wait_for_timeout(900)
         await pg.fill('#f-notes', 'Please consider a Ramadan launch.')
         await pg.screenshot(path=f'{OUT}/{tag}_review.png', full_page=True)
