@@ -65,8 +65,7 @@ function setLang(l) {
 /* ---------------- intro ---------------- */
 function intro(force) {
   const el = $('#intro');
-  if (!force && SS.get('zs-intro')) { el.classList.add('out'); return; }
-  SS.set('zs-intro', '1');
+  if (!force && SS.get('zs-nointro')) { el.classList.add('out'); return; } // test hook only
   el.classList.remove('out');
   const m = $('.mark', el); m.innerHTML = MARK + '<div class="sheen"></div>';
   const soft = 'cubic-bezier(.22,1,.36,1)', glide = 'cubic-bezier(.45,0,.25,1)';
@@ -529,7 +528,7 @@ async function boot() {
     if (document.startViewTransition && !reduce) document.startViewTransition(() => route()); else route();
   });
   route();
-  if (!location.hash || location.hash === '#hub' || location.hash === '#/') intro(); else $('#intro').classList.add('out');
+  intro(); // the logo intro plays on every visit and refresh, whatever page is opened
 }
 boot();
 })();
