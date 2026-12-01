@@ -40,6 +40,9 @@ const fresh = lang => ({v: 1, id: uid(), lang, step: -1, maxStep: 0, answers: {}
 let lang = LS.get(LKEY) || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en');
 let S = (() => { try { const s = JSON.parse(LS.get(KEY)); return s && s.v === 1 ? s : null; } catch (e) { return null; } })() || fresh(lang);
 S.refs = S.refs || {};
+// progress saved by an older version of the brief may point past the last step: bring it back in range
+if (!(S.step >= -1 && S.step < STEPS.length)) S.step = STEPS.length - 1;
+if (!(S.maxStep >= 0 && S.maxStep < STEPS.length)) S.maxStep = Math.max(0, Math.min(S.step, STEPS.length - 1));
 for (const f of S.files) if (f.status === 'uploading' || f.status === 'local') { f.status = f.fileId ? 'done' : 'lost'; }
 let saveT;
 function save(now) {
