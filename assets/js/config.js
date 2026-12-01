@@ -15,7 +15,7 @@ ZS.config = {
     phone: '+213 5 53 50 38 78', whatsapp: '213553503878', email: 'zakariasekkinepro@gmail.com', instagram: 'zack.sek',
     website: 'brief.zakariasekkine.com',
     behance: '',   // full Behance profile URL (hidden while empty)
-    linkedin: '',  // full LinkedIn profile URL (hidden while empty)
+    linkedin: 'https://www.linkedin.com/in/zakariasekkine/',
     work: [
       {label: {en: 'i-Yusr brand guidelines', ar: 'دليل هوية i-Yusr'}, href: 'https://brand.i-yusr.com/i-yusr/'},
       {label: {en: 'QivoPay brand guidelines', ar: 'دليل هوية QivoPay'}, href: 'https://brand.i-yusr.com/qivopay/'},

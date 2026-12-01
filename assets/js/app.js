@@ -398,7 +398,7 @@ function qrSvg(text) {
 }
 function vcard(P) {
   return ['BEGIN:VCARD', 'VERSION:3.0', `N:${P.last};${P.first};;;`, `FN:${P.first} ${P.last}`, `TITLE:${P.role.en}`, `TEL;TYPE=CELL:${P.phone.replace(/\s+/g, '')}`, `EMAIL;TYPE=INTERNET:${P.email}`,
-    `URL:https://${P.website}`, `X-SOCIALPROFILE;type=instagram:https://www.instagram.com/${P.instagram}/`, `ADR;TYPE=WORK:;;;;;;${P.location.en}`, 'END:VCARD'].join('\r\n');
+    `URL:https://${P.website}`, `X-SOCIALPROFILE;type=instagram:https://www.instagram.com/${P.instagram}/`, ...(P.linkedin ? [`X-SOCIALPROFILE;type=linkedin:${P.linkedin}`] : []), `ADR;TYPE=WORK:;;;;;;${P.location.en}`, 'END:VCARD'].join('\r\n');
 }
 function cardHTML(P) {
   const mecard = `MECARD:N:${P.last},${P.first};TEL:${P.phone.replace(/\s+/g, '')};EMAIL:${P.email};URL:https://${P.website};;`;
@@ -413,8 +413,10 @@ function cardHTML(P) {
       <div class="dc-grid"><div class="full"><span class="dc-lab">Email</span><a href="mailto:${P.email}">${esc(P.email)}</a></div>
         <div><span class="dc-lab">${t('dcMobile')}</span><a href="tel:${P.phone.replace(/\s+/g, '')}">${esc(P.phone)}</a></div>
         <div><span class="dc-lab">Instagram</span><a href="https://www.instagram.com/${P.instagram}/" target="_blank" rel="noopener">@${esc(P.instagram)}</a></div>
-        <div class="full"><span class="dc-lab">${t('dcWeb')}</span><a href="https://${P.website}" target="_blank" rel="noopener">${esc(P.website)}</a></div></div>
-      <div class="dc-foot"><span class="dc-lab">${t('dcAdd')}</span><button type="button" class="dc-save">${t('dcSave')}</button></div></div></div>
+        ${P.linkedin ? `<div><span class="dc-lab">LinkedIn</span><a href="${P.linkedin}" target="_blank" rel="noopener">${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></div>` : ''}
+        <div class="dc-btn"><button type="button" class="dc-save">${t('dcSave')}</button></div>
+        ${P.linkedin ? '' : `<div class="full"><span class="dc-lab">${t('dcWeb')}</span><a href="https://${P.website}" target="_blank" rel="noopener">${esc(P.website)}</a></div>`}</div>
+</div></div>
   </div></div><p class="dc-hint">${esc(t('dcHint'))}</p></div>`;
 }
 function bindCard(root, P) {
