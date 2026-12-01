@@ -398,10 +398,10 @@ function qrSvg(text) {
 }
 function vcard(P) {
   return ['BEGIN:VCARD', 'VERSION:3.0', `N:${P.last};${P.first};;;`, `FN:${P.first} ${P.last}`, `TITLE:${P.role.en}`, `TEL;TYPE=CELL:${P.phone.replace(/\s+/g, '')}`, `EMAIL;TYPE=INTERNET:${P.email}`,
-    `URL:https://${P.website}`, `X-SOCIALPROFILE;type=instagram:https://www.instagram.com/${P.instagram}/`, ...(P.linkedin ? [`X-SOCIALPROFILE;type=linkedin:${P.linkedin}`] : []), `ADR;TYPE=WORK:;;;;;;${P.location.en}`, 'END:VCARD'].join('\r\n');
+    ...(P.website ? [`URL:https://${P.website}`] : []), `X-SOCIALPROFILE;type=instagram:https://www.instagram.com/${P.instagram}/`, ...(P.linkedin ? [`X-SOCIALPROFILE;type=linkedin:${P.linkedin}`] : []), `ADR;TYPE=WORK:;;;;;;${P.location.en}`, 'END:VCARD'].join('\r\n');
 }
 function cardHTML(P) {
-  const mecard = `MECARD:N:${P.last},${P.first};TEL:${P.phone.replace(/\s+/g, '')};EMAIL:${P.email};URL:https://${P.website};;`;
+  const mecard = `MECARD:N:${P.last},${P.first};TEL:${P.phone.replace(/\s+/g, '')};EMAIL:${P.email};${P.website ? `URL:https://${P.website};` : (P.linkedin ? `URL:${P.linkedin};` : '')};`;
   return `<div class="dc-wrap" dir="ltr"><div class="dc-tilt"><div class="dc" role="button" tabindex="0" aria-pressed="false" aria-label="Flip the card">
     <div class="dc-face dc-front"><div class="dc-sheen"></div><div class="dc-in">
       <div class="dc-top"><b class="dc-brand">${esc(P.brand)}</b><div class="dc-r"><span class="dc-lab">${t('dcLabel')}</span><span class="dc-av"><i></i>${t('dcAvail')}</span></div></div>
@@ -415,7 +415,7 @@ function cardHTML(P) {
         <div><span class="dc-lab">Instagram</span><a href="https://www.instagram.com/${P.instagram}/" target="_blank" rel="noopener">@${esc(P.instagram)}</a></div>
         ${P.linkedin ? `<div><span class="dc-lab">LinkedIn</span><a href="${P.linkedin}" target="_blank" rel="noopener">${esc(P.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a></div>` : ''}
         <div class="dc-btn"><button type="button" class="dc-save">${t('dcSave')}</button></div>
-        ${P.linkedin ? '' : `<div class="full"><span class="dc-lab">${t('dcWeb')}</span><a href="https://${P.website}" target="_blank" rel="noopener">${esc(P.website)}</a></div>`}</div>
+        ${P.linkedin || !P.website ? '' : `<div class="full"><span class="dc-lab">${t('dcWeb')}</span><a href="https://${P.website}" target="_blank" rel="noopener">${esc(P.website)}</a></div>`}</div>
 </div></div>
   </div></div><p class="dc-hint">${esc(t('dcHint'))}</p></div>`;
 }

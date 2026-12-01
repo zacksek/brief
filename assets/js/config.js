@@ -13,7 +13,7 @@ ZS.config = {
     role: {en: 'Senior Graphic Designer', ar: 'مصمم جرافيك أول'},
     location: {en: 'Algeria', ar: 'الجزائر'}, reach: {en: 'ALGERIA | WORLDWIDE', ar: 'الجزائر | حول العالم'},
     phone: '+213 5 53 50 38 78', whatsapp: '213553503878', email: 'zakariasekkinepro@gmail.com', instagram: 'zack.sek',
-    website: 'brief.zakariasekkine.com',
+    website: '', // personal site not live yet: keep empty to hide it from the card
     behance: '',   // full Behance profile URL (hidden while empty)
     linkedin: 'https://www.linkedin.com/in/zakariasekkine/',
     work: [
