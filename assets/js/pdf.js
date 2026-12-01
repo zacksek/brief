@@ -63,13 +63,13 @@ const CSS = `
 .pdfroot .end b{color:${TEAL}}
 `;
 const T = {
-  en: {title: 'BRAND IDENTITY\nQUESTIONNAIRE', inner: 'Client Brief', date: 'Submission Date', tab: 'Client Brief\nSUBMITTED BY :', part: 'PART',
+  en: {title: 'BRAND IDENTITY\nQUESTIONNAIRE', inner: 'Client Brief', date: 'Brief Date', tab: 'Client Brief\nPREPARED BY :', part: 'PART',
        details: 'Client details', cont: '(continued)', none: 'Not answered', files: 'Uploaded files', link: 'Large files link', pack: 'Selected pack',
-       end: (r, d) => `<b>Reference ${r}</b> — Submitted ${d} through brief.zakariasekkine.com. The client confirmed that the information is accurate.`, foot: 'brief.zakariasekkine.com',
+       end: (r, d) => `<b>Reference ${r}</b> — Prepared ${d} through brief.zakariasekkine.com. The client confirmed that the information is accurate.`, foot: 'brief.zakariasekkine.com',
        labels: {fullName: 'Full name', email: 'Email', phone: 'Phone / WhatsApp', company: 'Brand / company', country: 'Country / city', links: 'Website / social', contact: 'Preferred contact'}},
-  ar: {title: 'استبيان الهوية\nالبصرية', inner: 'استبيان العميل', date: 'تاريخ الإرسال', tab: 'استبيان العميل\nمُرسَل من :', part: 'PART',
+  ar: {title: 'استبيان الهوية\nالبصرية', inner: 'استبيان العميل', date: 'تاريخ الاستبيان', tab: 'استبيان العميل\nمُعَدّ من :', part: 'PART',
        details: 'معلومات العميل', cont: '(تابع)', none: 'لم تتم الإجابة', files: 'الملفات المرفوعة', link: 'رابط الملفات الكبيرة', pack: 'الباقة المختارة',
-       end: (r, d) => `<b>المرجع ${r}</b> — أُرسل بتاريخ ${d} عبر brief.zakariasekkine.com. أكّد العميل صحة المعلومات.`, foot: 'brief.zakariasekkine.com',
+       end: (r, d) => `<b>المرجع ${r}</b> — أُعدّ بتاريخ ${d} عبر brief.zakariasekkine.com. أكّد العميل صحة المعلومات.`, foot: 'brief.zakariasekkine.com',
        labels: {fullName: 'الاسم الكامل', email: 'البريد الإلكتروني', phone: 'الهاتف / واتساب', company: 'العلامة / الشركة', country: 'الدولة / المدينة', links: 'الموقع / التواصل', contact: 'وسيلة التواصل'}},
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));

@@ -122,7 +122,7 @@ function renderBrief(animate) {
   const n = String(S.step + 1).padStart(2, '0');
   v.innerHTML = `<div class="brief">
     <aside class="side reveal">
-      <p class="eyebrow"><b>${n}</b> — ${esc(step.part)}</p>
+      <p class="eyebrow"><b>${n}</b> — ${esc(L(step.part))}</p>
       <h2 class="title">${esc(L(step.title)[0])}<span>${esc(L(step.title)[1])}</span></h2>
       <p class="lead">${esc(L(step.intro))}</p>
       <ol class="index">${STEPS.map((s, i) => `<li class="${i < S.step ? 'done' : ''} ${i === S.step ? 'cur' : ''}"><button data-go="${i}" ${i > S.maxStep ? 'disabled' : ''}><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(L(s.title).join(' ').replace(/\.$/, ''))}<span class="bar"></span></button></li>`).join('')}</ol>
@@ -266,15 +266,20 @@ function renderWelcome(v) {
   const r = $('#bRestart', v); if (r) r.onclick = () => { S = fresh(lang); FILES.clear(); save(true); renderBrief(true); };
 }
 function renderSuccess(v) {
+  const P = C.profile, a = S.answers, ref = S.submitted.ref;
+  const msg = lang === 'ar' ? `مرحباً زكرياء، أرسل لك استبيان المشروع (${ref}) — ${a.fullName || ''}${a.company ? '، ' + a.company : ''}. الملف مرفق.` : `Hello Zakaria, here is my project brief (${ref}) — ${a.fullName || ''}${a.company ? ', ' + a.company : ''}. The PDF is attached.`;
+  const subj = `Project brief ${ref}${a.company ? ' — ' + a.company : ''}`;
   v.innerHTML = `<section class="center reveal">
-    <p class="eyebrow">${t('successEyebrow')}</p>
+    <p class="eyebrow">${esc(t('successEyebrow'))}</p>
     <h2 class="title">${esc(t('successA'))}<span>${esc(t('successB'))}</span></h2>
     <p class="lead">${esc(t('successText'))}</p>
-    <div><span class="refchip"><small>${t('reference').toUpperCase()}</small>${esc(S.submitted.ref)}</span></div>
-    <div class="actions"><button class="btn primary" id="bDl">${ICON.down}${t('downloadPdf')}</button><button class="btn ghost" id="bNew">${t('newBrief')}</button><a class="btn ghost" href="#hub">${t('home')}</a></div>
+    <div><span class="refchip"><small>${t('reference').toUpperCase()}</small>${esc(ref)}</span></div>
+    <div class="actions"><a class="btn primary" href="https://wa.me/${P.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICON.wa}${t('sendWa')}</a>
+      <a class="btn ghost" href="mailto:${P.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}">${ICON.mail}${t('sendMail')}</a></div>
+    <div class="actions"><button class="btn ghost" id="bDl">${ICON.down}${t('downloadPdf')}</button><button class="btn ghost" id="bNew">${t('newBrief')}</button><a class="btn ghost" href="#hub">${t('home')}</a></div>
   </section>`;
   $('#bDl', v).onclick = () => downloadPdf();
-  $('#bNew', v).onclick = () => { S = fresh(lang); FILES.clear(); save(true); renderBrief(true); };
+  $('#bNew', v).onclick = () => { S = fresh(lang); FILES.clear(); lastPdf = null; save(true); renderBrief(true); };
 }
 
 /* ---------------- review ---------------- */
@@ -363,7 +368,7 @@ function busy(msg) { const o = $('#busy'); o.classList.toggle('on', !!msg); if (
 let lastPdf = null;
 async function makePdf() { S.ref = S.ref || ZS.ref(S); save(true); busy(t('making')); try { lastPdf = await ZS.pdf.make(S, lang); return lastPdf; } finally { busy(); } }
 async function downloadPdf() {
-  try { const p = S.submitted && lastPdf ? lastPdf : await makePdf(); const a = document.createElement('a'); a.href = URL.createObjectURL(p.blob); a.download = p.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+  try { const p = lastPdf || await makePdf(); const a = document.createElement('a'); a.href = URL.createObjectURL(p.blob); a.download = p.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
   catch (e) { console.error(e); note('failText', true); }
 }
 function note(key, isErr) { const n = $('#submitNote'); if (n) n.innerHTML = `<p class="notice ${isErr ? 'err' : ''}">${isErr ? `<b>${t('failTitle')}</b><br>` : ''}${esc(t(key))}</p>`; }
@@ -373,16 +378,10 @@ async function submit() {
   if (pending.length) { busy(t('uploading') + '…'); while (S.files.some(f => f.status === 'uploading')) await new Promise(r => setTimeout(r, 400)); busy(); }
   let pdf;
   try { pdf = await makePdf(); } catch (e) { console.error(e); return note('failText', true); }
-  if (!C.endpoint) return note('notConnected', false);
-  busy(t('sending'));
-  try {
-    const r = await api('submit', {id: S.id, ref: S.ref, lang, answers: S.answers, files: S.files.filter(f => f.status === 'done').map(f => ({fileId: f.fileId, name: f.name})),
-      pdf: await b64(pdf.blob), pdfName: pdf.filename, ua: navigator.userAgent, hp: $('#hp').value, startedAt: S.startedAt});
-    busy();
-    if (!r || !r.ok) throw new Error(r && r.error || 'submit');
-    S.submitted = {ref: r.ref, at: new Date().toISOString()}; save(true);
-    renderBrief(true);
-  } catch (e) { busy(); console.error(e); note('failText', true); }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(pdf.blob); a.download = pdf.filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+  S.submitted = {ref: pdf.ref, at: new Date().toISOString(), file: pdf.filename}; save(true);
+  renderBrief(true);
 }
 ZS.state = () => S;
 

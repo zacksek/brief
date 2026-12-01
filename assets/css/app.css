@@ -592,3 +592,21 @@ html[data-theme=light] .dc-tilt{filter:drop-shadow(0 30px 40px rgba(40,20,80,.35
 .topbar .tools{display:flex;gap:8px;pointer-events:auto}
 html[data-theme=light] .side .eyebrow b{color:#15121C}
 @media (max-width:640px){.style .hd{flex-wrap:wrap;gap:2px 8px}.style .hd small{font-size:7.5px}.style .num{inset-block-start:10px;inset-inline-end:10px}}
+
+/* ===== phone hub: tiles become full-width cards ===== */
+@media (max-width:560px){
+  .hub{padding:96px 18px 80px;place-items:start center}
+  .hub h1{font-size:30px}
+  .tiles{flex-direction:column;align-items:stretch;width:100%;max-width:380px;margin:32px auto 0;gap:10px}
+  .tile{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:16px;width:100%;padding:10px;border-radius:22px;text-align:start;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  html[data-theme=light] .tile{background:#fff;box-shadow:0 10px 30px -20px rgba(40,20,80,.35)}
+  .tile .face{width:76px;height:76px;border-radius:16px}
+  .tile:hover .face{transform:none}
+  .tile b{font-size:15px}.tile span{font-size:12px}
+  .hub footer{position:static;margin-top:28px;flex-wrap:wrap}
+  .center{padding:110px 18px 150px}
+  .center .title{font-size:44px}
+  .actions .btn{flex:1 1 auto}
+  .brief{padding:96px 16px 140px}
+  .title{font-size:40px}
+}
